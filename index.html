@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Back Pain & Rehabilitation: Interactive Slide Deck</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        clinical: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        neutralDark: '#0f172a',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col overflow-x-hidden">
+
+<header class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-50 px-4 py-3 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+            <div class="p-2 bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 rounded-lg">
+                <!-- Spine Icon SVG -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="2 2 20 20" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-md md:text-lg font-bold text-slate-900 dark:text-white leading-tight">Back Pain &amp; Rehabilitation</h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Clinical Guide &amp; Workplace Wellness Presentation</p>
+            </div>
+        </div>
+
+        <!-- Controls & Mode Selector -->
+        <div class="flex flex-wrap items-center gap-2 md:gap-4">
+            <!-- Mode Selector -->
+            <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-700 p-1">
+                <button id="btn-slide-mode" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-150 bg-white dark:bg-slate-600 text-slate-950 dark:text-white shadow-sm" onclick="setMode('slide')">
+                    Interactive Slides
+                </button>
+                <button id="btn-study-mode" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-150 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white" onclick="setMode('study')">
+                    Study Guide
+                </button>
+            </div>
+
+            <!-- Dark Mode Toggle -->
+            <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition" aria-label="Toggle dark mode">
+                <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="flex-grow flex flex-col max-w-7xl w-full mx-auto p-4 gap-6">
+
+    <!-- Active Presentation Viewer Container -->
+    <div id="deck-container" class="flex-grow flex flex-col lg:flex-row gap-6">
+        
+        <!-- Sidebar Jump Navigation (Responsive) -->
+        <aside class="w-full lg:w-80 flex flex-col shrink-0 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 shadow-sm h-fit max-h-[85vh] overflow-y-auto">
+            <h2 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Modules</h2>
+            <nav id="module-nav" class="space-y-1">
+                <!-- Dynamically populated via JS -->
+            </nav>
+
+            <hr class="my-4 border-slate-200 dark:border-slate-700" />
+
+            <!-- Presentation Quick Info/Help -->
+            <div class="bg-emerald-50 dark:bg-emerald-950/40 p-3 rounded-xl border border-emerald-100 dark:border-emerald-900/50">
+                <h3 class="text-xs font-bold text-emerald-800 dark:text-emerald-400 uppercase mb-1">Keyboard Controls</h3>
+                <p class="text-xs text-emerald-900/70 dark:text-emerald-300/80">
+                    Use <kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-700 border rounded shadow-sm text-[10px] font-bold">←</kbd> and 
+                    <kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-700 border rounded shadow-sm text-[10px] font-bold">→</kbd> arrow keys to navigate slides.
+                </p>
+            </div>
+        </aside>
+
+        <!-- Slide Presentation & Interactive Sandbox Canvas -->
+        <section class="flex-grow flex flex-col justify-between bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl overflow-hidden min-h-[600px] lg:h-[82vh]">
+            
+            <!-- Slide Top Utility / Progress Indicator -->
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center bg-slate-50/50 dark:bg-slate-900/20">
+                <span id="slide-index-indicator" class="text-xs font-bold text-slate-500 tracking-wider uppercase">Slide 1 of 10</span>
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Interactive Active-Learning Enabled</span>
+                </div>
+            </div>
+
+            <!-- Slide Body Content -->
+            <div id="slide-content-area" class="p-6 md:p-8 flex-grow overflow-y-auto flex flex-col justify-center">
+                <!-- Dynamically updated slide nodes go here -->
+            </div>
+
+            <!-- Slide Bottom Presentation Navigation Footer -->
+            <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/20">
+                <button id="btn-prev" class="px-4 py-2 text-sm font-semibold rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 hover:bg-slate-100 dark:hover:bg-slate-600 text-slate-700 dark:text-white transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2" onclick="prevSlide()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                    Previous
+                </button>
+
+                <!-- Visual Slide Progress Dots Indicator -->
+                <div id="slide-progress-dots" class="hidden sm:flex items-center gap-1.5">
+                    <!-- Dots updated dynamically -->
+                </div>
+
+                <button id="btn-next" class="px-5 py-2 text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-md hover:shadow-lg transition flex items-center gap-2" onclick="nextSlide()">
+                    Next
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <div id="study-guide-container" class="hidden flex-col gap-8 pb-12">
+        <div class="bg-gradient-to-r from-emerald-700 to-teal-800 text-white rounded-3xl p-8 shadow-lg">
+            <h2 class="text-3xl font-extrabold mb-2">Comprehensive Clinical Study Guide</h2>
+            <p class="text-teal-100 max-w-2xl text-sm leading-relaxed">
+                A thorough continuous reference manual detailing back pain diagnostics, spinal biomechanics, neurological evaluations, modern rehab workflows, and ergonomic wellness structures. Utilize this for offline learning, study prep, and printouts.
+            </p>
+        </div>
+
+        <div id="study-guide-modules" class="space-y-12">
+            <!-- Programmatically injected complete modules -->
+        </div>
+    </div>
+</main>
+
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p>&copy; 2026 Spinal Rehabilitation &amp; Occupational Ergonomics Board. All Rights Reserved.</p>
+        <p class="flex items-center gap-1">
+            Built with 
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-rose-500 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg> 
+            for evidence-based clinical practices.
+        </p>
+    </div>
+</footer>
+
+<script>
+// Modules Detailed Data
+const modules = [
+    {
+        id: 1,
+        title: "Module 1: Clinical Context & Timelines",
+        subtitle: "Differentiating Pain Profiles & Deconstructing Myths",
+        learningObjectives: [
+            "Differentiate between acute, subacute, and chronic back pain profiles.",
+            "Identify primary anatomical structures of the lumbar spine and functional mechanics.",
+            "Screen for clinical 'red flags' and serious underlying spinal pathologies.",
+            "Deconstruct common cultural myths regarding back pain using current neuroscientific evidence."
+        ],
+        content: `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Back pain is a primary driver of occupational disability globally, impacting healthcare environments where physical demands and desk-based administrative work coexist. Understanding back pain requires moving past outdated structural-injury models toward a modern framework that addresses biological, biomechanical, and occupational risk factors.
+                    </p>
+                    
+                    <div class="bg-slate-50 dark:bg-slate-700/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-2">Pain Category Durations</h4>
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                            <div class="p-2 bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded-lg">
+                                <span class="block font-bold text-emerald-800 dark:text-emerald-400">Acute</span>
+                                <span class="text-[10px] text-slate-500">&lt; 6 Weeks</span>
+                            </div>
+                            <div class="p-2 bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded-lg">
+                                <span class="block font-bold text-blue-800 dark:text-blue-400">Subacute</span>
+                                <span class="text-[10px] text-slate-500">6 to 12 Weeks</span>
+                            </div>
+                            <div class="p-2 bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 rounded-lg">
+                                <span class="block font-bold text-amber-800 dark:text-amber-400">Chronic</span>
+                                <span class="text-[10px] text-slate-500">&gt; 12 Weeks</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50 dark:bg-emerald-950/40 p-3.5 border-l-4 border-emerald-500 rounded-r-xl">
+                        <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 block mb-1">Clinical Pearl: Tissue Healing Timeline</span>
+                        <p class="text-xs text-emerald-900/80 dark:text-emerald-200/90 leading-relaxed">
+                            Most spinal soft tissues heal within 6 to 12 weeks. If severe, unremitting symptoms persist beyond week 14 without structural changes, look beyond localized pathology. Focus on nervous system sensitization and fear-avoidance behaviors.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                        <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-3 flex justify-between items-center">
+                            <span>Interactive Pain Timeline</span>
+                            <span class="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-full dark:bg-emerald-950 dark:text-emerald-300">Interact</span>
+                        </h4>
+                        
+                        <div class="space-y-4">
+                            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300">Adjust Weeks Elapsed:</label>
+                            <input type="range" id="timeline-slider" min="1" max="20" value="4" class="w-full accent-emerald-600" oninput="updateTimelineWidget(this.value)" />
+                            
+                            <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl space-y-2 border border-slate-100 dark:border-slate-700">
+                                <div class="flex justify-between items-center border-b pb-1.5 dark:border-slate-700">
+                                    <span class="text-xs font-bold" id="timeline-phase-title">Acute Phase</span>
+                                    <span class="text-xs px-2 py-0.5 font-bold rounded" id="timeline-weeks-lbl">Week 4</span>
+                                </div>
+                                <p class="text-xs text-slate-600 dark:text-slate-300" id="timeline-desc">
+                                    Self-limiting mechanical strain. Repair mechanisms active. Focus on mobility, pain modulation, and general activity resumption. Favorable prognosis.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `
+    },
+    {
+        id: 2,
+        title: "Module 2: Biomechanics & Loads",
+        subtitle: "Spinal Force Analysis & Intervertebral Pressure Simulator",
+        learningObjectives: [
+            "Calculate the relative intradiscal pressure changes across different functional positions.",
+            "Analyze movement patterns to identify biomechanical errors during lifting and transferring.",
+            "Apply the principles of a 'neutral spine' to occupational ergonomics."
+        ],
+        content: `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-6 space-y-4">
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        The spinal column relies on a series of natural curves (cervical lordosis, thoracic kyphosis, lumbar lordosis) to distribute axial loads. When these curves are maintained, the spine distributes compression safely across passive discs and active musculature.
+                    </p>
+                    
+                    <div class="space-y-2 text-xs">
+                        <div class="p-2.5 bg-slate-50 dark:bg-slate-800 border-l-2 border-emerald-500 rounded-r-lg">
+                            <strong class="text-slate-900 dark:text-white">Flexion (Bending Forward):</strong>
+                            Anterior vertebral compression shifts the nucleus pulposus posteriorly.
+                        </div>
+                        <div class="p-2.5 bg-slate-50 dark:bg-slate-800 border-l-2 border-blue-500 rounded-r-lg">
+                            <strong class="text-slate-900 dark:text-white">Combined Flexion &amp; Rotation:</strong>
+                            Highest strain on the annulus fibrosus, maximizing tear and herniation hazard.
+                        </div>
+                        <div class="p-2.5 bg-slate-50 dark:bg-slate-800 border-l-2 border-amber-500 rounded-r-lg">
+                            <strong class="text-slate-900 dark:text-white">The McGill Bracing Approach:</strong>
+                            Co-contraction of abdominal wall muscles is demonstrably safer than isolated belly hollowing (drawing in).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Spine Mechanics Simulation -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase flex justify-between items-center">
+                            <span>Relative Intradiscal Load Simulator</span>
+                            <span class="text-[10px] px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full dark:bg-blue-950 dark:text-blue-300">Simulation</span>
+                        </h4>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="simulatePosture('lying', 25)" class="posture-btn p-2 bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-emerald-500 rounded-xl text-center text-xs transition duration-150">Lying Flat (25%)</button>
+                            <button onclick="simulatePosture('standing', 100)" class="posture-btn p-2 bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-emerald-500 rounded-xl text-center text-xs transition duration-150">Standing (100%)</button>
+                            <button onclick="simulatePosture('sitting', 140)" class="posture-btn p-2 bg-emerald-600 border-2 border-emerald-500 text-white rounded-xl text-center text-xs transition duration-150 shadow-md">Sitting (140%)</button>
+                            <button onclick="simulatePosture('stooped', 150)" class="posture-btn p-2 bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-emerald-500 rounded-xl text-center text-xs transition duration-150">Stooped Forward (150%)</button>
+                            <button onclick="simulatePosture('stoop_load', 250)" class="posture-btn col-span-2 p-2 bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-emerald-500 rounded-xl text-center text-xs transition duration-150 text-red-500 font-bold">Stooped + Lifting Load (250%)</button>
+                        </div>
+
+                        <!-- Load Graphics Gauge -->
+                        <div class="space-y-2 mt-4 pt-4 border-t border-slate-100 dark:border-slate-700">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="font-bold text-slate-700 dark:text-slate-300" id="posture-name-lbl">Sitting Posture</span>
+                                <span class="font-extrabold text-emerald-600 dark:text-emerald-400" id="posture-percent-lbl">140% Load</span>
+                            </div>
+                            
+                            <!-- Visual Progress Bar -->
+                            <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-3.5 overflow-hidden">
+                                <div id="posture-progress-bar" class="bg-gradient-to-r from-emerald-500 to-amber-500 h-full transition-all duration-500" style="width: 140%"></div>
+                            </div>
+
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed italic" id="posture-alert-txt">
+                                Sitting exerts higher hydrostatic load on intervertebral lumbar structures compared to standard standing. Incorporate positional variations every 45 minutes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `
+    },
+    {
+        id: 3,
+        title: "Module 3: Assessment & Evaluation",
+        subtitle: "Mechanical Mapping & Lower-Quarter Neuro screening",
+        learningObjectives: [
+            "Conduct structured subjective assessment tracking pain behaviors.",
+            "Differentiate mechanical, radicular, and non-mechanical back pain.",
+            "Perform basic lower-quarter neurological screening (dermatomes, myotomes, reflexes)."
+        ],
+        content: `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-6 space-y-4">
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        A systematic diagnostic structure prevents clinical oversights. Mapping symptom behavior over a 24-hour cycle differentiates mechanical structures from chemical inflammatory pathologies.
+                    </p>
+                    
+                    <div class="bg-slate-50 dark:bg-slate-800 p-3.5 rounded-xl border border-slate-100 dark:border-slate-700 space-y-2.5 text-xs">
+                        <div class="flex gap-2">
+                            <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full shrink-0 mt-1.5"></span>
+                            <div>
+                                <strong class="text-slate-800 dark:text-slate-200 block">Mechanical Presentation:</strong>
+                                Pain fluctuates predictably with specific postures or dynamic movements; improves with calculated rest.
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="w-1.5 h-1.5 bg-blue-500 rounded-full shrink-0 mt-1.5"></span>
+                            <div>
+                                <strong class="text-slate-800 dark:text-slate-200 block">Inflammatory Presentation:</strong>
+                                Severe morning stiffness lasting &gt;1 hour; symptoms ease slightly with light activity but resist simple mechanical positioning.
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="w-1.5 h-1.5 bg-rose-500 rounded-full shrink-0 mt-1.5"></span>
+                            <div>
+                                <strong class="text-slate-800 dark:text-slate-200 block">Reflexes Sensitivity:</strong>
+                                Straight Leg Raise (SLR) is sensitive but less specific; Crossed SLR remains a highly specific indicator of disk herniation.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Neurological Diagnostic Grid -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase flex justify-between items-center">
+                            <span>Lower-Quarter Neuro Mapping Tool</span>
+                            <span class="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-full dark:bg-emerald-950 dark:text-emerald-300">Interactive</span>
+                        </h4>
+
+                        <div class="flex justify-around bg-slate-50 dark:bg-slate-800 p-1 rounded-xl">
+                            <button onclick="selectNerveRoot('L4')" class="neuro-tab-btn flex-1 py-1.5 text-xs font-bold rounded-lg text-emerald-600 bg-white dark:bg-slate-700 shadow-sm transition">L4 Root</button>
+                            <button onclick="selectNerveRoot('L5')" class="neuro-tab-btn flex-1 py-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 rounded-lg hover:bg-white/50 transition">L5 Root</button>
+                            <button onclick="selectNerveRoot('S1')" class="neuro-tab-btn flex-1 py-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 rounded-lg hover:bg-white/50 transition">S1 Root</button>
+                        </div>
+
+                        <!-- Neuro Map Details -->
+                        <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl space-y-3 text-xs border border-slate-100 dark:border-slate-700">
+                            <div>
+                                <span class="text-[10px] text-slate-400 block uppercase font-bold">Dermatome (Sensation)</span>
+                                <p id="neuro-dermatome-lbl" class="font-semibold text-slate-800 dark:text-slate-200">Medial aspect of the foot, big toe.</p>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-slate-400 block uppercase font-bold">Myotome (Motor Power)</span>
+                                <p id="neuro-myotome-lbl" class="font-semibold text-slate-800 dark:text-slate-200">Tibialis Anterior — Ankle Dorsiflexion.</p>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-slate-400 block uppercase font-bold">Reflex Assessment</span>
+                                <p id="neuro-reflex-lbl" class="font-semibold text-slate-800 dark:text-slate-200">Patellar Tendon Reflex.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `
+    },
+    {
+        id: 4,
+        title: "Module 4: Acute Management",
+        subtitle: "NICE & ACP Protocols & Active Recovery Mechanics",
+        learningObjectives: [
+            "Apply clinical guidelines (NICE, ACP) for early conservative care.",
+            "Design custom activity modification plans avoiding unnecessary bed rest.",
+            "Educate patients on localized thermal modality protocols."
+        ],
+        content: `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Managing acute back pain effectively can prevent a short-term episode from turning into a long-term condition. Modern clinical pathways strongly recommend avoiding routine early imaging unless objective, clinical Red Flags are identified.
+                    </p>
+
+                    <!-- Guidelines grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="p-3 bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900 rounded-xl">
+                            <span class="text-xs font-bold text-emerald-800 dark:text-emerald-400 block mb-1">Reassurance</span>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-normal">Explain the highly favorable, self-limiting prognosis of acute strain.</p>
+                        </div>
+                        <div class="p-3 bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900 rounded-xl">
+                            <span class="text-xs font-bold text-emerald-800 dark:text-emerald-400 block mb-1">Stay Active</span>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-normal">Urge patients to continue light functional tasks as tolerated.</p>
+                        </div>
+                        <div class="p-3 bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900 rounded-xl">
+                            <span class="text-xs font-bold text-emerald-800 dark:text-emerald-400 block mb-1">Thermals</span>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-normal">Apply localized continuous heat to relieve protective spasms.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-red-50 dark:bg-red-950/30 p-3.5 border-l-4 border-red-500 rounded-r-xl">
+                        <span class="text-xs font-bold text-red-700 dark:text-red-400 block mb-1">Warning: Bed Rest Pitfalls</span>
+                        <p class="text-xs text-red-900/80 dark:text-red-200/90 leading-normal">
+                            Prolonged bed rest exceeding 48 hours causes severe muscular atrophy, joint stiffness, and induces fear-avoidance habits. Early movement promotes fluid circulation.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Bed Rest vs Early Recovery Gauge -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase flex justify-between items-center">
+                            <span>Clinical Strategy Impact Map</span>
+                            <span class="text-[10px] px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full dark:bg-amber-950 dark:text-amber-300">Toggle</span>
+                        </h4>
+
+                        <div class="flex gap-2">
+                            <button id="btn-rcv-rest" onclick="toggleRecoveryComparison('rest')" class="flex-1 py-2 text-xs font-bold border rounded-xl bg-red-100 border-red-200 text-red-700 dark:bg-red-950 dark:text-red-300 transition shadow-sm">Prolonged Bed Rest</button>
+                            <button id="btn-rcv-active" onclick="toggleRecoveryComparison('active')" class="flex-1 py-2 text-xs font-bold border rounded-xl hover:bg-slate-50 border-slate-200 text-slate-600 dark:text-slate-400 dark:hover:bg-slate-800 transition">Active Recovery</button>
+                        </div>
+
+                        <div class="p-3 bg-red-50 dark:bg-red-950/40 rounded-xl space-y-3 text-xs border border-red-100 dark:border-red-900/30" id="comparison-display-box">
+                            <div>
+                                <span class="font-bold text-red-800 dark:text-red-300 block mb-1">Physiological Outcome</span>
+                                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Joint stiffness, high muscle atrophy, reduction in tissue nutrition, increased neurogenic tension.</p>
+                            </div>
+                            <div>
+                                <span class="font-bold text-red-800 dark:text-red-300 block mb-1">Psychological Status</span>
+                                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Anxiety amplification, reliance on passive treatment, reinforcing beliefs of spinal vulnerability.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `
+    },
+    {
+        id: 5,
+        title: "Module 5: Chronic Pain Rehabilitation",
+        subtitle: "Central Sensitization & Psychosocial 'Yellow Flags'",
+        learningObjectives: [
+            "Explain central sensitization and pain neuroscience to patients clearly.",
+            "Identify psychological and social 'yellow flags' that block recovery.",
+            "Design progressive, graded exposure plans based on functional restoration."
+        ],
+        content: `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Persistent pain forces structural changes within the central nervous system. Under chronic sensitization, the brain misinterprets mechanical non-noxious inputs as severe structural warnings, creating a hypersensitive protective loop.
+                    </p>
+
+                    <div class="bg-amber-50 dark:bg-amber-950/30 p-4 border-l-4 border-amber-500 rounded-r-xl space-y-1">
+                        <span class="text-xs font-bold text-amber-800 dark:text-amber-400 block">Psychosocial Yellow Flags:</span>
+                        <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                            <li><strong>Fear-Avoidance:</strong> Active withdrawal from healthy activity under a false belief that pain always equates to harm.</li>
+                            <li><strong>Catastrophizing:</strong> Projecting catastrophic futures (e.g. "I will end up in a wheelchair").</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900 rounded-xl">
+                        <strong class="text-xs text-emerald-800 dark:text-emerald-400 block mb-1">Hurt vs. Harm Paradigm:</strong>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Feeling minor physical discomfort during active movement does not mean structural damage is occurring. In a sensitized nervous system, the pain alarm sounds early to protect.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Hurt vs Harm Gauge -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase flex justify-between items-center">
+                            <span>Somatic Alarm Threshold Simulator</span>
+                            <span class="text-[10px] px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full dark:bg-amber-950 dark:text-amber-300">Interactive</span>
+                        </h4>
+
+                        <div class="space-y-4">
+                            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300">Select Pain System Sensitivity State:</label>
+                            <select id="sensitivity-state" class="w-full bg-slate-50 dark:bg-slate-800 border rounded-lg p-2 text-xs" onchange="updateAlarmWidget(this.value)">
+                                <option value="healthy">Healthy Spine (Normal Tissue Damage Boundary)</option>
+                                <option value="sensitized">Sensitized Spine (Alarm sounds way before Tissue limit)</option>
+                            </select>
+
+                            <!-- Interactive Interactive Gauge UI -->
+                            <div class="p-4 bg-slate-50 dark:bg-slate-800 rounded-xl space-y-3 text-xs">
+                                <div class="flex justify-between text-[11px] font-bold text-slate-400">
+                                    <span>Mechanical Stretch</span>
+                                    <span>Pain Limit</span>
+                                    <span>Damage Limit</span>
+                                </div>
+                                <div class="relative w-full h-6 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                    <!-- Dynamic Threshold Zone Markers -->
+                                    <div id="alarm-pain-marker" class="absolute h-full bg-amber-500/50 transition-all duration-300" style="width: 75%"></div>
+                                    <div id="alarm-damage-marker" class="absolute right-0 h-full bg-red-600/50 transition-all duration-300" style="width: 25%"></div>
+                                    <div class="absolute inset-0 flex items-center justify-center text-[10px] font-extrabold text-white uppercase drop-shadow" id="alarm-marker-lbl">Healthy System</div>
+                                </div>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-normal" id="alarm-info-txt">
+                                    Normal movement patterns trigger pain sensations only when nearing structural damage limits. It is safe to move and exercise within reason.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `
+    },
+    {
+        id: 6,
+        title: "Module 6: Therapeutic Exercise",
+        subtitle: "Spinal Stabilization & McGill Big Three",
+        learningObjectives: [
+            "Demonstrate and instruct core stabilization drills.",
+            "Apply biomechanical progression guidelines using the McGill Big 3.",
+            "Identify and correct common kinetic movement errors."
+        ],
+        content: `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-6 space-y-4">
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Controlled exercises are essential for active spinal conditioning. Standard rehabilitation highlights the **McGill Big Three**, building excellent, low-shear isometric abdominal wall endurance.
+                    </p>
+
+                    <!-- Exercise table styling -->
+                    <div class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden text-xs">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-700">
+                                    <th class="p-2.5">Exercise</th>
+                                    <th class="p-2.5">Biomechanics Purpose</th>
+                                    <th class="p-2.5">Safe Dosage</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+                                <tr>
+                                    <td class="p-2.5 font-semibold">Modified Curl-Up</td>
+                                    <td class="p-2.5">Safe rectus activation avoiding spinal flexion</td>
+                                    <td class="p-2.5">3 sets of 8-sec holds</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-semibold">Side Plank</td>
+                                    <td class="p-2.5">Target QL &amp; lateral wall safely</td>
+                                    <td class="p-2.5">2 sets of 10-sec holds</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-semibold">Bird-Dog</td>
+                                    <td class="p-2.5">Posterior lumbar extensor co-activation</td>
+                                    <td class="p-2.5">3 sets of 8-sec holds</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Interactive Exercise Demonstrator -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase flex justify-between items-center">
+                            <span>McGill Big Three Execution Guide</span>
+                            <span class="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-full dark:bg-emerald-950 dark:text-emerald-300">Interact</span>
+                        </h4>
+
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="selectExercise('curl')" class="exercise-btn p-2 bg-emerald-600 border border-emerald-500 text-white text-xs font-bold rounded-xl transition shadow-md">Curl-Up</button>
+                            <button onclick="selectExercise('plank')" class="exercise-btn p-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-xl hover:bg-emerald-50 transition border border-transparent">Side Plank</button>
+                            <button onclick="selectExercise('bird')" class="exercise-btn p-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-xl hover:bg-emerald-50 transition border border-transparent">Bird-Dog</button>
+                        </div>
+
+                        <!-- Interactive exercise card info -->
+                        <div class="p-4 bg-slate-50 dark:bg-slate-800 rounded-xl space-y-3 border border-slate-100 dark:border-slate-700">
+                            <div>
+                                <span class="text-[10px] text-slate-400 uppercase block font-extrabold tracking-wide">Target Objective</span>
+                                <p id="ex-target-lbl" class="text-xs font-semibold text-slate-800 dark:text-slate-200">Isometrics for rectus abdominis without compressing cervical/lumbar nerves.</p>
+                            </div>
+                            <div class="p-2 bg-rose-50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/50 rounded-lg">
+                                <span class="text-[10px] text-rose-700 dark:text-rose-400 font-bold uppercase block">Common Kinetic Error:</span>
+                                <p id="ex-error-lbl" class="text-xs text-rose-900/90 dark:text-rose-300">Lifting the upper back high, which bends the lumbar spine into excessive flexion.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `
+    },
+    {
+        id: 7,
+        title: "Module 7: Workplace Ergonomics",
+        subtitle: "Adjustable Posture Configurator & Audits",
+        learningObjectives: [
+            "Perform basic ergonomic screen utilizing structured checklist.",
+            "Apply patient handling & manual mechanics safely.",
+            "Design custom adjustable workspace layout structures."
+        ],
+        content: `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Ergonomics matches the physical tasks of the job to the capabilities of the worker. In healthcare settings, combining adjustable furniture with physical movement breaks is highly effective for reducing cumulative tissue strain.
+                    </p>
+
+                    <!-- Audit checklist UI -->
+                    <div class="p-4 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2.5 text-xs">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Ergonomic Audit Checklist</span>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" checked class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500" />
+                            <span>Is the seat height adjusted so feet rest flat on the floor with knees bent at 90&deg;?</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" checked class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500" />
+                            <span>Are heavy items stored between mid-thigh and shoulder height to prevent deep trunk flexion?</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500" />
+                            <span>Is computer monitor placed directly ahead at eye level to prevent constant neck torsion?</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Interactive Workstation Configurator -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase flex justify-between items-center">
+                            <span>Adjustable Workstation Simulator</span>
+                            <span class="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-full dark:bg-emerald-950 dark:text-emerald-300">Adjust Sliders</span>
+                        </h4>
+
+                        <div class="space-y-3 text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-slate-600 dark:text-slate-400 font-medium">Chair Elevation:</span>
+                                    <span id="seat-val" class="font-bold text-emerald-600 dark:text-emerald-400">90 cm</span>
+                                </div>
+                                <input type="range" id="seat-slider" min="60" max="120" value="90" class="w-full accent-emerald-600" oninput="updateErgonomicsWidget()" />
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-slate-600 dark:text-slate-400 font-medium">Monitor Height:</span>
+                                    <span id="monitor-val" class="font-bold text-emerald-600 dark:text-emerald-400">100 cm</span>
+                                </div>
+                                <input type="range" id="monitor-slider" min="80" max="150" value="100" class="w-full accent-emerald-600" oninput="updateErgonomicsWidget()" />
+                            </div>
+
+                            <!-- Posture Feedback Status Banner -->
+                            <div class="p-3 bg-red-50 dark:bg-red-950/40 rounded-xl space-y-1.5 border border-red-100 dark:border-red-900/30" id="ergonomics-status-box">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-red-800 dark:text-red-300 block">Assessment Outcome:</span>
+                                    <span id="ergo-pill" class="text-[10px] bg-red-100 text-red-800 dark:bg-red-900/80 dark:text-red-200 font-bold px-2 py-0.5 rounded-full">Poor Posture</span>
+                                </div>
+                                <p id="ergo-feedback" class="text-[11px] text-slate-600 dark:text-slate-400 leading-normal">Monitor is too low. This causes forward head posture and cervical extensor muscle fatigue. Raise the monitor to eye level.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `
+    },
+    {
+        id: 8,
+        title: "Module 8: MDT Coordinated Pathways",
+        subtitle: "Integrated Teams & Coordinated Care Pathways",
+        learningObjectives: [
+            "Understand the roles within a multidisciplinary team (MDT) for managing complex back pain.",
+            "Differentiate between pharmacological and non-pharmacological pain management approaches.",
+            "Design a coordinated care pathway for patients with complex back pain."
+        ],
+        content: `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-6 space-y-4">
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Complex or chronic back pain requires coordinated support from multiple medical specialties. Coordinated multidisciplinary pathways lead to better functional outcomes and lower rates of work absenteeism.
+                    </p>
+
+                    <div class="bg-emerald-50 dark:bg-emerald-950/30 p-4 border-l-4 border-emerald-500 rounded-r-xl space-y-2">
+                        <strong class="text-xs text-emerald-800 dark:text-emerald-400 block">Multidisciplinary Interventions:</strong>
+                        <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                            <li><strong>Physiotherapy:</strong> Tailored progressive exercise plans, mobility recovery, and functional conditioning.</li>
+                            <li><strong>Occupational Therapy:</strong> Workstation design adjustments, daily task modification, and energy conservation.</li>
+                            <li><strong>Psychology:</strong> Cognitive-behavioral strategies, fear reduction, and active pain self-management skills.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Interactive MDT Referral Map -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase flex justify-between items-center">
+                            <span>Interactive MDT Care Mapper</span>
+                            <span class="text-[10px] px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full dark:bg-blue-950 dark:text-blue-300">Click Roles</span>
+                        </h4>
+
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <button onclick="selectMdtRole('physio')" class="mdt-btn p-3 bg-emerald-600 border border-emerald-500 text-white rounded-xl text-center font-bold transition shadow-md">Physiotherapy</button>
+                            <button onclick="selectMdtRole('ot')" class="mdt-btn p-3 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-center font-bold hover:bg-emerald-50 transition border border-transparent">Occupational Therapy</button>
+                            <button onclick="selectMdtRole('psych')" class="mdt-btn p-3 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-center font-bold hover:bg-emerald-50 transition border border-transparent">Clinical Psychology</button>
+                            <button onclick="selectMdtRole('medical')" class="mdt-btn p-3 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-center font-bold hover:bg-emerald-50 transition border border-transparent">Medical Specialist</button>
+                        </div>
+
+                        <!-- Role display card -->
+                        <div class="p-3.5 bg-slate-50 dark:bg-slate-800 border rounded-xl space-y-1.5 border-slate-100 dark:border-slate-700 text-xs">
+                            <span class="text-[10px] text-slate-400 uppercase font-extrabold block" id="mdt-role-title">Physiotherapy Focus</span>
+                            <p id="mdt-role-desc" class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Prescribes progressive cardiovascular and resistance exercises. Focuses on movement restoration and physical conditioning to rebuild functional capacity and confidence.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `
+    },
+    {
+        id: 9,
+        title: "Module 9: Patient Education & Scripting",
+        subtitle: "Reframing Verbal Cues for Active Recovery",
+        learningObjectives: [
+            "Deliver supportive patient education on back pain recovery.",
+            "Design simple and sustainable home exercise programs.",
+            "Teach basic sleep hygiene and stress management practices."
+        ],
+        content: `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-6 space-y-4">
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        The way we explain back pain can significantly impact a patient's recovery. Using overly dramatic mechanical terms (like "bone-on-bone") increases threat perception, which can amplify system sensitivity and pain.
+                    </p>
+
+                    <!-- Home exercise guidelines -->
+                    <div class="bg-slate-50 dark:bg-slate-800 p-4 border rounded-2xl border-slate-200 dark:border-slate-700 space-y-2 text-xs">
+                        <span class="text-[10px] text-slate-400 uppercase font-extrabold tracking-wider block">Home Program Design Principles</span>
+                        <div class="flex gap-2">
+                            <span class="p-1 bg-emerald-100 text-emerald-800 rounded font-bold h-fit dark:bg-emerald-950 dark:text-emerald-300 text-[10px]">1</span>
+                            <p class="text-slate-600 dark:text-slate-400">Keep it simple: Limit home plans to 2 or 3 high-yield exercises.</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="p-1 bg-emerald-100 text-emerald-800 rounded font-bold h-fit dark:bg-emerald-950 dark:text-emerald-300 text-[10px]">2</span>
+                            <p class="text-slate-600 dark:text-slate-400">Habit tie-ins: Anchor exercises to daily habits (e.g. stretching during morning coffee).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scripting Card Reframing Simulator -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase flex justify-between items-center">
+                            <span>Educational Verbal Reframer</span>
+                            <span class="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-full dark:bg-emerald-950 dark:text-emerald-300">Click Phrases</span>
+                        </h4>
+
+                        <div class="space-y-2">
+                            <button onclick="reframePhrase('unstable')" class="phrase-btn w-full p-2.5 bg-emerald-50 border border-emerald-100 hover:border-emerald-500 dark:bg-slate-800 text-left rounded-xl text-xs transition duration-150 flex justify-between items-center">
+                                <span class="text-slate-700 dark:text-slate-200 font-semibold">1. "Your spine is highly unstable..."</span>
+                                <span class="text-[10px] bg-red-100 text-red-800 px-2 py-0.5 rounded font-bold uppercase dark:bg-red-950 dark:text-red-300">Threat Cues</span>
+                            </button>
+                            <button onclick="reframePhrase('wear')" class="phrase-btn w-full p-2.5 bg-slate-50 border border-transparent hover:border-emerald-500 dark:bg-slate-800 text-left rounded-xl text-xs transition duration-150 flex justify-between items-center">
+                                <span class="text-slate-700 dark:text-slate-200 font-semibold">2. "Your discs are wearing out..."</span>
+                                <span class="text-[10px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded font-bold uppercase dark:bg-slate-700 dark:text-slate-400">Neutral Cues</span>
+                            </button>
+                        </div>
+
+                        <!-- Reframed clinical card -->
+                        <div class="p-4 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl space-y-2 border border-emerald-100 dark:border-emerald-900/30">
+                            <span class="text-[10px] text-emerald-800 dark:text-emerald-400 font-bold uppercase block">Empowering, Evidence-Based Alternative:</span>
+                            <p id="reframing-display-lbl" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed italic">
+                                "Your spine is strong, flexible, and built to handle movement safely. Discomfort is a protective warning, not structural collapse."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `
+    },
+    {
+        id: 10,
+        title: "Module 10: Long-Term Spinal Health",
+        subtitle: "Recurrence Prevention & Sustainable Habits",
+        learningObjectives: [
+            "Identify personal risk factors for recurring back pain.",
+            "Create a balanced, long-term personal activity plan.",
+            "Recognize early warning signs and apply appropriate self-care strategies."
+        ],
+        content: `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Maintaining long-term spinal health relies on consistent, everyday habits rather than quick-fix passive treatments. Evidence demonstrates that general, regular physical activity is one of the most effective ways to lower the risk of future back pain episodes.
+                    </p>
+
+                    <!-- Preventive checklist -->
+                    <div class="p-4 bg-slate-50 dark:bg-slate-800 border rounded-2xl border-slate-200 dark:border-slate-700 space-y-3 text-xs">
+                        <span class="text-[10px] text-slate-400 uppercase font-extrabold tracking-wider block">Long-Term Habits</span>
+                        <div class="flex items-start gap-2.5">
+                            <span class="p-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 rounded font-bold text-[10px]">A</span>
+                            <div>
+                                <strong class="text-slate-800 dark:text-slate-200 block">Move regularly:</strong>
+                                Change positions and take short, active breaks during prolonged sitting or standing.
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="p-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 rounded font-bold text-[10px]">B</span>
+                            <div>
+                                <strong class="text-slate-800 dark:text-slate-200 block">Maintain a balanced diet:</strong>
+                                Supports tissue healing and helps manage systemic inflammation.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Goals Planner Checklist -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase flex justify-between items-center">
+                            <span>Your Custom Spinal Health Plan</span>
+                            <span class="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-full dark:bg-emerald-950 dark:text-emerald-300">Set Commitments</span>
+                        </h4>
+
+                        <div class="space-y-2 text-xs">
+                            <label class="flex items-center gap-2.5 cursor-pointer">
+                                <input type="checkbox" id="check-goal-1" class="rounded text-emerald-600" onchange="updateGoalsPlanner()" />
+                                <span>I will take a 2-minute movement break every 45 minutes of desk work.</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 cursor-pointer">
+                                <input type="checkbox" id="check-goal-2" class="rounded text-emerald-600" onchange="updateGoalsPlanner()" />
+                                <span>I will perform my customized core exercises 3 times per week.</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 cursor-pointer">
+                                <input type="checkbox" id="check-goal-3" class="rounded text-emerald-600" onchange="updateGoalsPlanner()" />
+                                <span>I will use proper hip-hinging mechanics during physical handling tasks.</span>
+                            </label>
+                        </div>
+
+                        <!-- Progress Display -->
+                        <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl space-y-2 border border-slate-100 dark:border-slate-700 text-xs">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-slate-700 dark:text-slate-300">Your Action Plan:</span>
+                                <span id="goals-ratio" class="font-bold text-emerald-600 dark:text-emerald-400">0 of 3 Completed</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                                <div id="goals-progress-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `
+    }
+];
+
+// Active State Registry
+let currentMode = "slide"; // 'slide' | 'study'
+let currentSlideIndex = 0;
+
+// Initialize app on DOM Load
+window.addEventListener('DOMContentLoaded', () => {
+    renderSidebarNavigation();
+    renderStudyGuide();
+    updateSlideDisplay();
+    
+    // Setup key listeners
+    window.addEventListener('keydown', (e) => {
+        if (currentMode === 'slide') {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        }
+    });
+
+    // Touch support variables
+    let touchstartX = 0;
+    let touchendX = 0;
+
+    const deckElement = document.getElementById('deck-container');
+    deckElement.addEventListener('touchstart', e => {
+        touchstartX = e.changedTouches[0].screenX;
+    });
+
+    deckElement.addEventListener('touchend', e => {
+        touchendX = e.changedTouches[0].screenX;
+        handleGesture();
+    });
+
+    function handleGesture() {
+        if (touchendX < touchstartX - 50) {
+            nextSlide(); // Swipe left -> Next
+        }
+        if (touchendX > touchstartX + 50) {
+            prevSlide(); // Swipe right -> Previous
+        }
+    }
+});
+
+// Render Sidebar Navigation
+function renderSidebarNavigation() {
+    const nav = document.getElementById('module-nav');
+    nav.innerHTML = '';
+    modules.forEach((mod, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition duration-150 flex items-center gap-2.5 ${
+            idx === currentSlideIndex 
+                ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-200 dark:border-emerald-800' 
+                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white'
+        }`;
+        btn.onclick = () => {
+            if (currentMode !== 'slide') {
+                setMode('slide');
+            }
+            jumpToSlide(idx);
+        };
+        btn.innerHTML = `
+            <span class="w-5 h-5 flex items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-[10px] font-extrabold ${idx === currentSlideIndex ? 'text-emerald-700' : 'text-slate-500'}">${idx + 1}</span>
+            <span class="truncate">${mod.title.split(': ')[1]}</span>
+        `;
+        nav.appendChild(btn);
+    });
+}
+
+// Render Complete Study Guide (Continuous vertical presentation mode)
+function renderStudyGuide() {
+    const container = document.getElementById('study-guide-modules');
+    container.innerHTML = '';
+
+    modules.forEach((mod) => {
+        const block = document.createElement('section');
+        block.className = "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 md:p-8 shadow-sm space-y-6";
+        block.innerHTML = `
+            <div class="border-b border-slate-100 dark:border-slate-700 pb-4">
+                <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide">Module ${mod.id}</span>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-1">${mod.title.split(': ')[1]}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${mod.subtitle}</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Learning Objectives Column -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wide">Learning Objectives</h4>
+                    <ul class="space-y-2">
+                        ${mod.learningObjectives.map(obj => `
+                            <li class="flex gap-2.5 text-xs text-slate-600 dark:text-slate-300">
+                                <span class="text-emerald-500 font-bold shrink-0">✓</span>
+                                <span>${obj}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+
+                <!-- Theory Column -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wide">Core Clinical Framework</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Refer to the active interactive panel in our Presentation view to practice simulation drills for this specific module, adjust ergonomics equations, and study lower-quarter neurology mappings.
+                    </p>
+                    <button onclick="setMode('slide'); jumpToSlide(${mod.id - 1})" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950 rounded-lg hover:bg-emerald-100 dark:hover:bg-emerald-900 transition">
+                        Open Interactive Sandbox
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </div>
+            </div>
+        `;
+        container.appendChild(block);
+    });
+}
+
+// Global View Mode Toggle
+function setMode(mode) {
+    currentMode = mode;
+    const btnSlide = document.getElementById('btn-slide-mode');
+    const btnStudy = document.getElementById('btn-study-mode');
+    const deck = document.getElementById('deck-container');
+    const study = document.getElementById('study-guide-container');
+
+    if (mode === 'slide') {
+        btnSlide.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-150 bg-white dark:bg-slate-600 text-slate-950 dark:text-white shadow-sm";
+        btnStudy.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-150 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white";
+        deck.classList.remove('hidden');
+        deck.classList.add('flex');
+        study.classList.add('hidden');
+        study.classList.remove('flex');
+    } else {
+        btnStudy.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-150 bg-white dark:bg-slate-600 text-slate-950 dark:text-white shadow-sm";
+        btnSlide.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-150 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white";
+        deck.classList.add('hidden');
+        deck.classList.remove('flex');
+        study.classList.remove('hidden');
+        study.classList.add('flex');
+    }
+}
+
+// Navigation Controls
+function updateSlideDisplay() {
+    const contentArea = document.getElementById('slide-content-area');
+    const mod = modules[currentSlideIndex];
+
+    // Transition effect
+    contentArea.style.opacity = 0;
+    setTimeout(() => {
+        contentArea.innerHTML = `
+            <div class="space-y-6">
+                <!-- Slide Heading -->
+                <div class="border-b border-slate-100 dark:border-slate-700 pb-3">
+                    <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">${mod.title.split(': ')[0]}</span>
+                    <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white mt-1 leading-tight">${mod.title.split(': ')[1]}</h3>
+                    <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1">${mod.subtitle}</p>
+                </div>
+
+                <!-- Learning Objectives Pill Box -->
+                <div class="bg-slate-50 dark:bg-slate-900/30 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Learning Objectives:</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${mod.learningObjectives.map(obj => `
+                            <span class="text-[10px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-full font-medium">
+                                ${obj}
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Dynamic Injectable Module Layout -->
+                <div class="pt-2">
+                    ${mod.content}
+                </div>
+            </div>
+        `;
+        
+        // Post-render widget synchronization
+        synchronizeActiveWidgets();
+
+        contentArea.style.opacity = 1;
+    }, 100);
+
+    // Update index layout & navigation
+    document.getElementById('slide-index-indicator').innerText = `Slide ${currentSlideIndex + 1} of ${modules.length}`;
+    document.getElementById('btn-prev').disabled = currentSlideIndex === 0;
+    document.getElementById('btn-next').innerText = currentSlideIndex === modules.length - 1 ? 'Finish Study' : 'Next';
+
+    // Highlight active element in navigation
+    renderSidebarNavigation();
+    updateProgressDots();
+}
+
+function updateProgressDots() {
+    const container = document.getElementById('slide-progress-dots');
+    container.innerHTML = '';
+    modules.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = `w-2 h-2 rounded-full transition-all duration-150 ${idx === currentSlideIndex ? 'bg-emerald-600 w-5' : 'bg-slate-300 dark:bg-slate-600'}`;
+        dot.onclick = () => jumpToSlide(idx);
+        container.appendChild(dot);
+    });
+}
+
+function jumpToSlide(idx) {
+    if (idx >= 0 && idx < modules.length) {
+        currentSlideIndex = idx;
+        updateSlideDisplay();
+    }
+}
+
+function nextSlide() {
+    if (currentSlideIndex < modules.length - 1) {
+        currentSlideIndex++;
+        updateSlideDisplay();
+    } else {
+        // Toggle view to Study Guide when complete
+        setMode('study');
+    }
+}
+
+function prevSlide() {
+    if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        updateSlideDisplay();
+    }
+}
+
+// Widget Synchronization state hooks
+function synchronizeActiveWidgets() {
+    if (currentSlideIndex === 0) {
+        updateTimelineWidget(4);
+    } else if (currentSlideIndex === 1) {
+        simulatePosture('sitting', 140);
+    } else if (currentSlideIndex === 2) {
+        selectNerveRoot('L4');
+    } else if (currentSlideIndex === 3) {
+        toggleRecoveryComparison('rest');
+    } else if (currentSlideIndex === 4) {
+        updateAlarmWidget('healthy');
+    } else if (currentSlideIndex === 5) {
+        selectExercise('curl');
+    } else if (currentSlideIndex === 6) {
+        updateErgonomicsWidget();
+    } else if (currentSlideIndex === 7) {
+        selectMdtRole('physio');
+    } else if (currentSlideIndex === 8) {
+        reframePhrase('unstable');
+    } else if (currentSlideIndex === 9) {
+        updateGoalsPlanner();
+    }
+}
+
+// ==========================================
+// INTERACTIVE WIDGET CONTROLLERS
+// ==========================================
+
+// Module 1 Slider Controller
+function updateTimelineWidget(val) {
+    const weeksLabel = document.getElementById('timeline-weeks-lbl');
+    const phaseLabel = document.getElementById('timeline-phase-title');
+    const desc = document.getElementById('timeline-desc');
+
+    if (!weeksLabel) return;
+    weeksLabel.innerText = `Week ${val}`;
+
+    if (val < 6) {
+        phaseLabel.innerText = "Acute Strain Phase";
+        phaseLabel.className = "text-xs font-bold text-emerald-600 dark:text-emerald-400";
+        desc.innerText = "Typically a self-limiting mechanical strain with a highly favorable prognosis. Standard repair mechanisms are fully active. Keep moving as tolerated.";
+    } else if (val >= 6 && val <= 12) {
+        phaseLabel.innerText = "Critical Subacute Window";
+        phaseLabel.className = "text-xs font-bold text-blue-600 dark:text-blue-400";
+        desc.innerText = "This is a critical transition window where a focus shifts to preventing long-term disability, addressing early yellow flags, and introducing progressive physical load.";
+    } else {
+        phaseLabel.innerText = "Central Nervous System Adaptation";
+        phaseLabel.className = "text-xs font-bold text-amber-600 dark:text-amber-400";
+        desc.innerText = "Frequently characterized by central nervous system adaptations rather than active tissue damage. Shift focus from localized tissue pathology to sensory modulation.";
+    }
+}
+
+// Module 2 Intradiscal Load Simulator
+function simulatePosture(name, percent) {
+    const nameLbl = document.getElementById('posture-name-lbl');
+    const percentLbl = document.getElementById('posture-percent-lbl');
+    const bar = document.getElementById('posture-progress-bar');
+    const alertTxt = document.getElementById('posture-alert-txt');
+
+    if (!nameLbl) return;
+
+    // Remove active styles on all buttons
+    document.querySelectorAll('.posture-btn').forEach(btn => {
+        btn.className = "posture-btn p-2 bg-slate-100 dark:bg-slate-800 border-2 border-transparent text-slate-700 dark:text-slate-300 rounded-xl text-center text-xs transition duration-150";
+    });
+
+    // Update active button color styling manually to avoid missing class overrides
+    let activeBtnText = '';
+    switch(name) {
+        case 'lying': activeBtnText = 'Lying Flat (25%)'; break;
+        case 'standing': activeBtnText = 'Standing (100%)'; break;
+        case 'sitting': activeBtnText = 'Sitting (140%)'; break;
+        case 'stooped': activeBtnText = 'Stooped Forward (150%)'; break;
+        case 'stoop_load': activeBtnText = 'Stooped + Lifting Load (250%)'; break;
+    }
+
+    document.querySelectorAll('.posture-btn').forEach(btn => {
+        if (btn.innerText === activeBtnText) {
+            btn.className = "posture-btn p-2 bg-emerald-600 border-2 border-emerald-500 text-white rounded-xl text-center text-xs transition duration-150 shadow-md";
+        }
+    });
+
+    // Set layout parameters
+    percentLbl.innerText = `${percent}% Load`;
+    bar.style.width = `${Math.min(percent, 250) / 2.5}%`;
+
+    if (name === 'lying') {
+        nameLbl.innerText = "Supine Lying Posture";
+        alertTxt.innerText = "Minimizes hydrostatic load on discs. Recommended for temporary relief from severe acute spasms but avoid spending all day here.";
+    } else if (name === 'standing') {
+        nameLbl.innerText = "Standard Standing Posture";
+        alertTxt.innerText = "The baseline 100% spinal load. Natural lordotic curves handle load effectively.";
+    } else if (name === 'sitting') {
+        nameLbl.innerText = "Standard Sitting Posture";
+        alertTxt.innerText = "Increases disc load by 40% compared to standing. Spinal curvature changes, flattening lumbar lordosis and increasing disk pressure.";
+    } else if (name === 'stooped') {
+        nameLbl.innerText = "Stooped Forward Posture";
+        alertTxt.innerText = "High muscular and ligamentous tension. Increases shearing force across the intervertebral disk ring.";
+    } else {
+        nameLbl.innerText = "Stooped & Lifting Load";
+        alertTxt.innerText = "Severe load hazard! The posterior annulus fibrosus is stretched, placing the spine at risk of structural strain. Use a hip hinge instead.";
+    }
+}
+
+// Module 3 Lower-Quarter Neuro Clicker
+function selectNerveRoot(root) {
+    const derm = document.getElementById('neuro-dermatome-lbl');
+    const myot = document.getElementById('neuro-myotome-lbl');
+    const reflex = document.getElementById('neuro-reflex-lbl');
+
+    if (!derm) return;
+
+    // Style tabs
+    document.querySelectorAll('.neuro-tab-btn').forEach(btn => {
+        if (btn.innerText.includes(root)) {
+            btn.className = "neuro-tab-btn flex-1 py-1.5 text-xs font-bold rounded-lg text-emerald-600 bg-white dark:bg-slate-700 shadow-sm transition";
+        } else {
+            btn.className = "neuro-tab-btn flex-1 py-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 rounded-lg hover:bg-white/50 transition";
+        }
+    });
+
+    if (root === 'L4') {
+        derm.innerText = "Medial foot margin and big toe.";
+        myot.innerText = "Tibialis Anterior — Ankle Dorsiflexion (toe points up).";
+        reflex.innerText = "Patellar Tendon Reflex (knee jerk).";
+    } else if (root === 'L5') {
+        derm.innerText = "Dorsum of the foot and middle three toes.";
+        myot.innerText = "Extensor Hallucis Longus — Great toe extension.";
+        reflex.innerText = "No primary tendon reflex associated.";
+    } else {
+        derm.innerText = "Lateral margin of the foot and pinky toe.";
+        myot.innerText = "Gastrocnemius/Soleus — Ankle Plantarflexion (toe points down).";
+        reflex.innerText = "Achilles Tendon Reflex (ankle jerk).";
+    }
+}
+
+// Module 4 Recovery Toggle
+function toggleRecoveryComparison(strategy) {
+    const box = document.getElementById('comparison-display-box');
+    const btnRest = document.getElementById('btn-rcv-rest');
+    const btnActive = document.getElementById('btn-rcv-active');
+
+    if (!box) return;
+
+    if (strategy === 'rest') {
+        btnRest.className = "flex-1 py-2 text-xs font-bold border rounded-xl bg-red-100 border-red-200 text-red-700 dark:bg-red-950 dark:text-red-300 transition shadow-sm";
+        btnActive.className = "flex-1 py-2 text-xs font-bold border rounded-xl hover:bg-slate-50 border-slate-200 text-slate-600 dark:text-slate-400 dark:hover:bg-slate-800 transition";
+        
+        box.className = "p-3 bg-red-50 dark:bg-red-950/40 rounded-xl space-y-3 text-xs border border-red-100 dark:border-red-900/30";
+        box.innerHTML = `
+            <div>
+                <span class="font-bold text-red-800 dark:text-red-300 block mb-1">Physiological Outcome</span>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Joint stiffness, high muscle atrophy, reduction in tissue nutrition, increased neurogenic tension.</p>
+            </div>
+            <div>
+                <span class="font-bold text-red-800 dark:text-red-300 block mb-1">Psychological Status</span>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Anxiety amplification, reliance on passive treatment, reinforcing beliefs of spinal vulnerability.</p>
+            </div>
+        `;
+    } else {
+        btnActive.className = "flex-1 py-2 text-xs font-bold border rounded-xl bg-emerald-100 border-emerald-200 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 transition shadow-sm";
+        btnRest.className = "flex-1 py-2 text-xs font-bold border rounded-xl hover:bg-slate-50 border-slate-200 text-slate-600 dark:text-slate-400 dark:hover:bg-slate-800 transition";
+        
+        box.className = "p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl space-y-3 text-xs border border-emerald-100 dark:border-emerald-900/30";
+        box.innerHTML = `
+            <div>
+                <span class="font-bold text-emerald-800 dark:text-emerald-300 block mb-1">Physiological Outcome</span>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Lubricates joint facets, maintains cardiorespiratory fitness, and boosts regional blood circulation.</p>
+            </div>
+            <div>
+                <span class="font-bold text-emerald-800 dark:text-emerald-300 block mb-1">Psychological Status</span>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Promotes self-efficacy, lowers protective anxiety, and supports overall active recovery.</p>
+            </div>
+        `;
+    }
+}
+
+// Module 5 Sensory Gauge Controller
+function updateAlarmWidget(val) {
+    const painMarker = document.getElementById('alarm-pain-marker');
+    const damageMarker = document.getElementById('alarm-damage-marker');
+    const label = document.getElementById('alarm-marker-lbl');
+    const info = document.getElementById('alarm-info-txt');
+
+    if (!painMarker) return;
+
+    if (val === 'healthy') {
+        painMarker.style.width = '75%';
+        damageMarker.style.width = '25%';
+        label.innerText = "Healthy System";
+        info.innerText = "Normal movement patterns trigger pain sensations only when nearing structural damage limits. It is safe to move and exercise within reason.";
+    } else {
+        painMarker.style.width = '30%';
+        damageMarker.style.width = '25%';
+        label.innerText = "Sensitized System";
+        info.innerText = "Under central sensitization, the brain's alarm sounds at minor mechanical inputs, long before tissue damage actually occurs. Remember: Hurt does not equal Harm!";
+    }
+}
+
+// Module 6 Exercise Demonstrator
+function selectExercise(ex) {
+    const target = document.getElementById('ex-target-lbl');
+    const error = document.getElementById('ex-error-lbl');
+
+    if (!target) return;
+
+    document.querySelectorAll('.exercise-btn').forEach(btn => {
+        let textMatch = false;
+        if (ex === 'curl' && btn.innerText.includes('Curl-Up')) textMatch = true;
+        if (ex === 'plank' && btn.innerText.includes('Plank')) textMatch = true;
+        if (ex === 'bird' && btn.innerText.includes('Bird-Dog')) textMatch = true;
+
+        if (textMatch) {
+            btn.className = "exercise-btn p-2 bg-emerald-600 border border-emerald-500 text-white text-xs font-bold rounded-xl transition shadow-md";
+        } else {
+            btn.className = "exercise-btn p-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-xl hover:bg-emerald-50 transition border border-transparent";
+        }
+    });
+
+    if (ex === 'curl') {
+        target.innerText = "Builds endurance in the anterior abdominal wall without placing the cervical or lumbar spine under high flexion stress.";
+        error.innerText = "Tucking the chin to chest or lifting the shoulder blades too high off the floor, which pulls the lumbar spine out of its neutral curve.";
+    } else if (ex === 'plank') {
+        target.innerText = "Targets the lateral abdominal muscles (quadratus lumborum and obliques) to support lateral stability under spinal compressive loads.";
+        error.innerText = "Allowing the hips to sag downward or twisting the pelvis, which places asymmetric compressive stress on the lumbar facet joints.";
+    } else {
+        target.innerText = "Challenges the posterior back extensors while keeping the spine neutral, training postural control and motor coordination.";
+        error.innerText = "Hyperextending the lower back (causing the pelvis to tilt forward) or raising the limbs too high, which compresses lumbar structures.";
+    }
+}
+
+// Module 7 Workplace Posture Adjuster
+function updateErgonomicsWidget() {
+    const seatVal = document.getElementById('seat-slider')?.value;
+    const monitorVal = document.getElementById('monitor-slider')?.value;
+    const seatLbl = document.getElementById('seat-val');
+    const monitorLbl = document.getElementById('monitor-val');
+    const statusBox = document.getElementById('ergonomics-status-box');
+    const pill = document.getElementById('ergo-pill');
+    const feedback = document.getElementById('ergo-feedback');
+
+    if (!seatVal) return;
+
+    seatLbl.innerText = `${seatVal} cm`;
+    monitorLbl.innerText = `${monitorVal} cm`;
+
+    // Biomechanical verification formulas
+    const isSeatOk = (seatVal >= 75 && seatVal <= 95);
+    const isMonitorOk = (monitorVal >= 115 && monitorVal <= 135);
+
+    if (isSeatOk && isMonitorOk) {
+        statusBox.className = "p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl space-y-1.5 border border-emerald-100 dark:border-emerald-900/30";
+        pill.className = "text-[10px] bg-emerald-100 text-emerald-800 dark:bg-emerald-900/80 dark:text-emerald-200 font-bold px-2 py-0.5 rounded-full";
+        pill.innerText = "Ergonomic Alignment";
+        feedback.innerText = "Excellent desk configuration. Feet rest flat on the floor, keeping the pelvis neutral. The monitor is at eye level, reducing cervical spine strain.";
+    } else if (!isSeatOk) {
+        statusBox.className = "p-3 bg-red-50 dark:bg-red-950/40 rounded-xl space-y-1.5 border border-red-100 dark:border-red-900/30";
+        pill.className = "text-[10px] bg-red-100 text-red-800 dark:bg-red-900/80 dark:text-red-200 font-bold px-2 py-0.5 rounded-full";
+        pill.innerText = "Suboptimal Chair Height";
+        feedback.innerText = "Chair height is outside the recommended range. Adjust the seat so your feet rest flat, allowing knees to sit at roughly a 90° angle.";
+    } else {
+        statusBox.className = "p-3 bg-red-50 dark:bg-red-950/40 rounded-xl space-y-1.5 border border-red-100 dark:border-red-900/30";
+        pill.className = "text-[10px] bg-red-100 text-red-800 dark:bg-red-900/80 dark:text-red-200 font-bold px-2 py-0.5 rounded-full";
+        pill.innerText = "Suboptimal Screen Height";
+        feedback.innerText = "The monitor height is out of range. If it is too low, it causes neck strain. Raise the monitor so the top of the screen sits at or slightly below eye level.";
+    }
+}
+
+// Module 8 MDT Care Mapper
+function selectMdtRole(role) {
+    const title = document.getElementById('mdt-role-title');
+    const desc = document.getElementById('mdt-role-desc');
+
+    if (!title) return;
+
+    document.querySelectorAll('.mdt-btn').forEach(btn => {
+        let isMatch = false;
+        if (role === 'physio' && btn.innerText.includes('Physiotherapy')) isMatch = true;
+        if (role === 'ot' && btn.innerText.includes('Occupational')) isMatch = true;
+        if (role === 'psych' && btn.innerText.includes('Psychology')) isMatch = true;
+        if (role === 'medical' && btn.innerText.includes('Medical')) isMatch = true;
+
+        if (isMatch) {
+            btn.className = "mdt-btn p-3 bg-emerald-600 border border-emerald-500 text-white rounded-xl text-center font-bold transition shadow-md";
+        } else {
+            btn.className = "mdt-btn p-3 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-center font-bold hover:bg-emerald-50 transition border border-transparent";
+        }
+    });
+
+    if (role === 'physio') {
+        title.innerText = "Physiotherapy Focus";
+        desc.innerText = "Focuses on active movement restoration, progressive load exercises, cardiovascular conditioning, and biomechanical education to build confidence.";
+    } else if (role === 'ot') {
+        title.innerText = "Occupational Therapy Focus";
+        desc.innerText = "Evaluates everyday functional demands, analyzes workspace layouts, adjusts physical tools, and structures task pacing strategies.";
+    } else if (role === 'psych') {
+        title.innerText = "Clinical Psychology Focus";
+        desc.innerText = "Addresses fear-avoidance patterns, helps manage catastrophizing, and teaches cognitive reframing or relaxation techniques to calm a sensitized nervous system.";
+    } else {
+        title.innerText = "Medical Specialist Focus";
+        desc.innerText = "Performs diagnostic testing, coordinates pharmacological support for flare-ups, rules out red flags, and manages complex spinal care pathways.";
+    }
+}
+
+// Module 9 Verbal Cues Reframer
+function reframePhrase(phrase) {
+    const display = document.getElementById('reframing-display-lbl');
+    if (!display) return;
+
+    document.querySelectorAll('.phrase-btn').forEach(btn => {
+        let isMatch = false;
+        if (phrase === 'unstable' && btn.innerText.includes('unstable')) isMatch = true;
+        if (phrase === 'wear' && btn.innerText.includes('wearing out')) isMatch = true;
+
+        if (isMatch) {
+            btn.className = "phrase-btn w-full p-2.5 bg-emerald-50 border border-emerald-100 hover:border-emerald-500 dark:bg-slate-800 text-left rounded-xl text-xs transition duration-150 flex justify-between items-center";
+        } else {
+            btn.className = "phrase-btn w-full p-2.5 bg-slate-50 border border-transparent hover:border-emerald-500 dark:bg-slate-800 text-left rounded-xl text-xs transition duration-150 flex justify-between items-center";
+        }
+    });
+
+    if (phrase === 'unstable') {
+        display.innerText = `"Your spine is strong, flexible, and built to handle movement safely. Discomfort is a protective warning, not structural collapse."`;
+    } else {
+        display.innerText = `"These spinal adjustments are standard, age-related changes, much like getting gray hair or soft wrinkles on our skin. They are not structural failures."`;
+    }
+}
+
+// Module 10 Goals Planner
+function updateGoalsPlanner() {
+    const g1 = document.getElementById('check-goal-1')?.checked;
+    const g2 = document.getElementById('check-goal-2')?.checked;
+    const g3 = document.getElementById('check-goal-3')?.checked;
+    const ratioLbl = document.getElementById('goals-ratio');
+    const bar = document.getElementById('goals-progress-bar');
+
+    if (g1 === undefined) return;
+
+    let count = 0;
+    if (g1) count++;
+    if (g2) count++;
+    if (g3) count++;
+
+    ratioLbl.innerText = `${count} of 3 Completed`;
+    bar.style.width = `${(count / 3) * 100}%`;
+}
+
+// Dark Mode Toggle
+function toggleDarkMode() {
+    const html = document.documentElement;
+    const sunIcon = document.getElementById('theme-icon-sun');
+    const moonIcon = document.getElementById('theme-icon-moon');
+
+    if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+    } else {
+        html.classList.add('dark');
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+    }
+}
+</script>
+</body>
+</html>
